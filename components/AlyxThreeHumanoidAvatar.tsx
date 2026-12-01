@@ -559,7 +559,7 @@ export default function AlyxThreeHumanoidAvatar({
       }
     >
       {/* Top-Left Minimal Static Spec Badge (Zero Pulsating Dots, Zero Side-Panel Occlusion) */}
-      <div className="absolute top-2.5 left-3 right-3 z-10 flex items-center justify-between gap-2 pointer-events-none overflow-x-auto no-scrollbar">
+      <div className="absolute top-2.5 left-3 right-3 z-10 flex items-center justify-between gap-2 pointer-events-none flex-wrap">
         <div className="pointer-events-auto flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-900/95 border border-slate-800 text-[10px] font-mono text-slate-200 whitespace-nowrap">
           <Film className="w-3.5 h-3.5 text-rose-400 shrink-0" />
           <span>
@@ -618,9 +618,9 @@ export default function AlyxThreeHumanoidAvatar({
         </button>
 
         {!isBottomDockCollapsed && (
-          <div className="w-full rounded-xl bg-slate-900/95 border border-slate-800 px-3 py-2 flex flex-wrap items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+          <div className="w-full rounded-xl bg-slate-900/95 border border-slate-800 px-3 py-2 flex flex-wrap items-center justify-between gap-2 flex-wrap">
             {/* Unity Movie PlayableGraph FSM State Triggers */}
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+            <div className="flex items-center gap-1.5 flex-wrap shrink-0">
               {UNITY_MOVIE_PROCEDURAL_FSM_STATES.map((st) => {
                 const active = puttyState.activeUnityFsmState.stateId === st.stateId;
                 return (

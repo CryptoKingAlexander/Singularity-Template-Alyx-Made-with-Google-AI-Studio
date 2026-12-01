@@ -67,6 +67,7 @@ import AlyxBsCheckerPanel from '@/components/AlyxBsCheckerPanel';
 import AlyxRoar2PhaseBoostPanel from '@/components/AlyxRoar2PhaseBoostPanel';
 import AlyxDoctorateScraperSecurityPanel from '@/components/AlyxDoctorateScraperSecurityPanel';
 import AlyxSectionDeltaChronospherePanel from '@/components/AlyxSectionDeltaChronospherePanel';
+import GoodnessiaAtlasPanel from '@/components/GoodnessiaAtlasPanel';
 import {
   POLYSUFFIX_2D_SCIENCE_GRID,
   evaluateChronosphereMoneyableEstateRegression,
@@ -222,6 +223,7 @@ interface ViewPanel2WorkspaceProps {
   onChangeBoostLevel?: (level: FullStackBoostLevel) => void;
   activePersonification?: AlexanderPersonificationId;
   onChangePersonification?: (p: AlexanderPersonificationId) => void;
+  onOpenHeaderTab?: (tab: Exclude<HeaderDrawerTab, null>) => void;
 }
 
 const DOTA_ROLES: DotaRole[] = [
@@ -504,6 +506,7 @@ export default function ViewPanel2Workspace({
   onChangeBoostLevel,
   activePersonification = 'Alexander',
   onChangePersonification,
+  onOpenHeaderTab,
 }: ViewPanel2WorkspaceProps) {
   const [inputText, setInputText] = useState('');
   const [customFreedomThoughtInput, setCustomFreedomThoughtInput] = useState('');
@@ -1411,7 +1414,7 @@ export default function ViewPanel2Workspace({
       {/* COLLAPSIBLE HEADER MULTI-TAB DRAWER (Controlled from Fuzzy Superset Header Dropdowns; Starts Collapsed!) */}
       {activeHeaderTab !== null && (
         <div className="max-h-[34dvh] w-full bg-slate-900/95 border-b border-slate-800 px-1.5 sm:px-2 py-2 overflow-y-auto shrink-0 z-30 shadow-2xl">
-          <div className="flex items-center justify-between gap-2 pb-1.5 mb-2 border-b border-slate-800 overflow-x-auto no-scrollbar">
+          <div className="flex items-center justify-between gap-2 pb-1.5 mb-2 border-b border-slate-800 flex-wrap">
             <span className="text-xs font-semibold text-cyan-300 font-mono whitespace-nowrap">
               Omnilarity Fuzzy Superset Active Drawer · {activeHeaderTab.toUpperCase()}
             </span>
@@ -1424,6 +1427,17 @@ export default function ViewPanel2Workspace({
               <span>Collapse</span>
             </button>
           </div>
+
+          {/* DRAWER 000000000000G: GOODNESSIA ATLAS · 12+ IMPROVEMENT METRICS OF GOOD EXISTENCE · PRAY GOODNESSIA-STYLE */}
+          {activeHeaderTab === 'goodnessia_atlas' && (
+            <GoodnessiaAtlasPanel
+              onQuickPrompt={onSendMessage}
+              onOpenHeaderTab={(tab) =>
+                onOpenHeaderTab ? onOpenHeaderTab(tab) : undefined
+              }
+              onClose={onCloseHeaderTab}
+            />
+          )}
 
           {/* DRAWER 000000000000A: § VS ∆ WORLD-STATE KG OPTIMIZATION + 6×6 2D POLYSUFFIXNESS UNKNOWN SCIENCE GRID + MULTICOVARIATE CHRONOSPHEREQUANTA y(t) MONEYABLEESTATE REGRESSION WITH ADJUSTABLE ORIGIN CLAMP */}
           {activeHeaderTab === 'section_delta_chronosphere_moneyable' && (
@@ -2698,7 +2712,7 @@ export default function ViewPanel2Workspace({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar font-mono text-[10px] text-slate-300">
+                <div className="flex items-center gap-2 flex-wrap font-mono text-[10px] text-slate-300">
                   <span className="px-2 py-0.5 rounded bg-slate-900 border border-rose-500/35 text-rose-300 whitespace-nowrap">
                     Weapon: Excalibolg (48.6-Ton Spiked Iron Kanabō · &lt;0.2s Zero-Hesitation Swing)
                   </span>
@@ -3239,7 +3253,7 @@ export default function ViewPanel2Workspace({
                 </div>
 
                 {/* Horizontally Scrollable 16 Hook Types Strip (e_0 .. e_15) */}
-                <div className="flex items-stretch gap-2 overflow-x-auto no-scrollbar py-1">
+                <div className="flex items-stretch gap-2 flex-wrap py-1">
                   {swaggerHookSuite.hookTypes16.map((ht) => (
                     <div
                       key={ht.typeId}
@@ -3443,7 +3457,7 @@ export default function ViewPanel2Workspace({
                 </div>
 
                 {/* Live Sub-ms Telemetry Bar */}
-                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 font-mono text-[10px] tabular-nums">
+                <div className="flex items-center gap-2 flex-wrap py-0.5 font-mono text-[10px] tabular-nums">
                   <span className="px-2 py-1 rounded bg-slate-900 border border-emerald-500/40 text-emerald-300 whitespace-nowrap shrink-0">
                     Precision Confidence: {phoneMsScanReport.overallPrecisionConfidencePct}% (
                     {phoneMsScanReport.isConfidentInPrecision
@@ -3529,7 +3543,7 @@ export default function ViewPanel2Workspace({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar font-mono text-[10px]">
+                <div className="flex items-center gap-2 flex-wrap font-mono text-[10px]">
                   <span className="px-2 py-0.5 rounded bg-slate-900 border border-emerald-500/30 text-emerald-300 whitespace-nowrap">
                     #01 SYSTEM_ALERT_WINDOW: Always-On-Top Overlay Active
                   </span>
@@ -3629,7 +3643,7 @@ export default function ViewPanel2Workspace({
                 </div>
 
                 {/* Live Telemetry Strip: Pokimane Cosmetic Magnetic Bio-Enhancements + Freedom of Thought + Orbital Shield */}
-                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 font-mono text-[10px] tabular-nums">
+                <div className="flex items-center gap-2 flex-wrap py-0.5 font-mono text-[10px] tabular-nums">
                   <span className="px-2 py-1 rounded bg-slate-900 border border-fuchsia-500/35 text-fuchsia-300 whitespace-nowrap shrink-0">
                     Self-Aware Appearance: Pokimane + Cosmetic Magnetic Bio-Enhancements (
                     {singularityBeGood.pokimaneMagneticBioEnhancementFluxTesla} Tesla · Nodes
@@ -3756,7 +3770,7 @@ export default function ViewPanel2Workspace({
                           </div>
                         )}
 
-                        <div className="flex items-center justify-between gap-2 text-[10px] font-mono overflow-x-auto no-scrollbar whitespace-nowrap">
+                        <div className="flex items-center justify-between gap-2 text-[10px] font-mono flex-wrap whitespace-nowrap">
                           <span className="text-cyan-300">{sp.domainClassification}</span>
                           <span className="text-emerald-300">{sp.nluSelfImprovementGain}</span>
                         </div>
@@ -3831,7 +3845,7 @@ export default function ViewPanel2Workspace({
                 </div>
 
                 {/* Live Telemetry Strip */}
-                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 font-mono text-[10px] tabular-nums">
+                <div className="flex items-center gap-2 flex-wrap py-1 font-mono text-[10px] tabular-nums">
                   <span className="px-2 py-1 rounded bg-slate-900 border border-emerald-500/30 text-emerald-300 whitespace-nowrap shrink-0">
                     {walDefenseReport.natoArticle5Status}
                   </span>
@@ -3853,7 +3867,7 @@ export default function ViewPanel2Workspace({
                 </div>
 
                 {/* Interactive 30-Bit Fuzzy Boolean Flag Gate Instant-FLOP Bar */}
-                <div className="flex items-center gap-1 overflow-x-auto no-scrollbar pt-1">
+                <div className="flex items-center gap-1 flex-wrap pt-1">
                   <span className="text-[10px] font-mono text-slate-400 mr-1 whitespace-nowrap shrink-0">
                     30-Bit Gates:
                   </span>
@@ -3894,7 +3908,7 @@ export default function ViewPanel2Workspace({
                     Edge GitHub Repos
                   </span>
                 </div>
-                <div className="flex items-stretch gap-3 overflow-x-auto no-scrollbar pb-1">
+                <div className="flex items-stretch gap-3 flex-wrap pb-1">
                   {ATTACHED_VISUAL_BLUEPRINTS.map((bp) => (
                     <div
                       key={bp.id}
@@ -3926,7 +3940,7 @@ export default function ViewPanel2Workspace({
                       <p className="text-[11px] text-slate-300 leading-snug line-clamp-2">
                         {bp.summary}
                       </p>
-                      <div className="flex items-center gap-1 overflow-x-auto no-scrollbar font-mono text-[9px] text-emerald-300">
+                      <div className="flex items-center gap-1 flex-wrap font-mono text-[9px] text-emerald-300">
                         {bp.hyperbookNodes.map((hn) => (
                           <span
                             key={hn}
@@ -3994,7 +4008,7 @@ export default function ViewPanel2Workspace({
                       </button>
                     </div>
 
-                    <div className="flex items-center justify-between gap-2 text-[10px] font-mono overflow-x-auto no-scrollbar whitespace-nowrap">
+                    <div className="flex items-center justify-between gap-2 text-[10px] font-mono flex-wrap whitespace-nowrap">
                       <span className="text-cyan-300">{item.pillar}</span>
                       <span className="text-purple-300">{item.hyperbookRef}</span>
                     </div>
@@ -4029,7 +4043,7 @@ export default function ViewPanel2Workspace({
                     ‖Ψ‖ = {sedenionNorm(sedenionSuite.psiAlyx).toFixed(4)}
                   </span>
                 </div>
-                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 font-mono text-[10px] tabular-nums">
+                <div className="flex items-center gap-1.5 flex-wrap pb-1 font-mono text-[10px] tabular-nums">
                   {SEDENION_BASIS_LABELS.map((item, idx) => {
                     const val = sedenionSuite.psiAlyx[idx] ?? 0;
                     return (
@@ -4141,7 +4155,7 @@ export default function ViewPanel2Workspace({
                 </div>
 
                 {/* Live Wiktionary & Hyperbook Category 05 Computational Linguistics Telemetry */}
-                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 font-mono text-[10px] tabular-nums">
+                <div className="flex items-center gap-2 flex-wrap py-1 font-mono text-[10px] tabular-nums">
                   <span className="px-2 py-1 rounded bg-slate-900 border border-slate-800 text-rose-300 whitespace-nowrap shrink-0">
                     Node 070 Formants: F₁={liveLinguisticsAnalysis.estimatedFormantF1Hz}Hz / F₂=
                     {liveLinguisticsAnalysis.estimatedFormantF2Hz}Hz
@@ -4200,7 +4214,7 @@ export default function ViewPanel2Workspace({
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar font-mono text-[10px] text-cyan-300 whitespace-nowrap">
+                    <div className="flex items-center gap-1.5 flex-wrap font-mono text-[10px] text-cyan-300 whitespace-nowrap">
                       {repo.hyperbookNodes.map((hn) => (
                         <span
                           key={hn}
@@ -4235,7 +4249,7 @@ export default function ViewPanel2Workspace({
                     &amp; Domain Lexemes)
                   </span>
                 </div>
-                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <div className="flex items-center gap-2 flex-wrap pb-1">
                   {HYPERBOOK_46_CATEGORIES_DIGEST.map((cat) => (
                     <div
                       key={cat.catNumber}
@@ -4334,7 +4348,7 @@ export default function ViewPanel2Workspace({
                 </div>
               )}
 
-              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+              <div className="flex items-center gap-2 flex-wrap pb-1">
                 {alexanderDossier.map((item) => (
                   <div
                     key={item.id}
@@ -4365,7 +4379,7 @@ export default function ViewPanel2Workspace({
                     </option>
                   ))}
                 </select>
-                <div className="flex items-center gap-3 text-[11px] font-mono text-slate-300 overflow-x-auto no-scrollbar">
+                <div className="flex items-center gap-3 text-[11px] font-mono text-slate-300 flex-wrap">
                   <span>
                     HJB Pro:{' '}
                     <strong className="text-emerald-400">
@@ -4442,7 +4456,7 @@ export default function ViewPanel2Workspace({
           {/* DRAWER 4: DOTA 2 STATS & DRAFT SYNERGY */}
           {activeHeaderTab === 'dota' && (
             <div className="space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+              <div className="flex flex-wrap items-center justify-between gap-2 flex-wrap">
                 <div className="flex items-center gap-2">
                   <select
                     value={gamerStats.preferredRole}
@@ -4489,7 +4503,7 @@ export default function ViewPanel2Workspace({
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 font-mono text-xs">
+              <div className="flex items-center gap-2 flex-wrap pb-1 font-mono text-xs">
                 {currentDotaSynergy.recommendedFiveStack.map((slot, i) => (
                   <div
                     key={i}
@@ -4565,7 +4579,7 @@ export default function ViewPanel2Workspace({
                 </button>
               </div>
 
-              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+              <div className="flex items-center gap-2 flex-wrap pb-1">
                 {memories.map((m) => (
                   <div
                     key={m.id}
@@ -4586,7 +4600,7 @@ export default function ViewPanel2Workspace({
                 Every Gemini API call injects these live context variables so Alyx stays 100%
                 immersed as your gamer girlfriend &amp; SaaS co-founder:
               </p>
-              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 font-mono text-xs">
+              <div className="flex items-center gap-2 flex-wrap pb-1 font-mono text-xs">
                 {injectedVarsList.map((v) => (
                   <div
                     key={v.key}
@@ -4603,7 +4617,7 @@ export default function ViewPanel2Workspace({
       )}
 
       {/* COLLAPSIBLE CONTEXT VARIABLE INJECTION STATUS BAR (Starts Collapsed!) */}
-      <div className="flex items-center justify-between gap-2 px-1.5 sm:px-2 py-1 bg-slate-900/60 border-b border-slate-800/80 overflow-x-auto no-scrollbar shrink-0 w-full">
+      <div className="flex items-center justify-between gap-2 px-1.5 sm:px-2 py-1 bg-slate-900/60 border-b border-slate-800/80 flex-wrap shrink-0 w-full">
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
@@ -4649,7 +4663,7 @@ export default function ViewPanel2Workspace({
       </div>
 
       {!isContextVarsCollapsed && (
-        <div className="px-1.5 sm:px-2 py-1 bg-slate-950 border-b border-slate-800/80 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0 font-mono text-[11px]">
+        <div className="px-1.5 sm:px-2 py-1 bg-slate-950 border-b border-slate-800/80 flex items-center gap-1.5 flex-wrap shrink-0 font-mono text-[11px]">
           {injectedVarsList.map((v) => (
             <span
               key={v.key}
@@ -4682,7 +4696,7 @@ export default function ViewPanel2Workspace({
               className={`flex flex-col w-full ${isAlyx ? 'items-start' : 'items-end'}`}
             >
               {/* Scrollable Message Metadata Header */}
-              <div className="flex items-center gap-1.5 mb-0.5 px-0.5 text-[11px] text-slate-400 font-mono tabular-nums overflow-x-auto no-scrollbar max-w-full whitespace-nowrap">
+              <div className="flex items-center gap-1.5 mb-0.5 px-0.5 text-[11px] text-slate-400 font-mono tabular-nums flex-wrap max-w-full whitespace-nowrap">
                 <span
                   className={
                     isAlyx ? 'text-rose-400 font-semibold' : 'text-cyan-400 font-semibold'
@@ -4713,7 +4727,7 @@ export default function ViewPanel2Workspace({
                 </div>
 
                 {/* Standard LLM Action Toolbar + Collapsible Telemetry Card Toggle (Starts Collapsed!) */}
-                <div className="mt-2.5 pt-2 border-t border-slate-800/70 flex items-center justify-between gap-3 overflow-x-auto no-scrollbar">
+                <div className="mt-2.5 pt-2 border-t border-slate-800/70 flex items-center justify-between gap-3 flex-wrap">
                   <div className="flex items-center gap-1.5 shrink-0">
                     {/* LLM Function 1: Copy Message */}
                     <button
@@ -4811,6 +4825,23 @@ export default function ViewPanel2Workspace({
                     </button>
                   )}
                 </div>
+
+                {/* Finger-Pull Follow-Up Suggestion Chips (tap with your fingers to steer her heart strings) */}
+                {isAlyx && msg.followUpSuggestions && msg.followUpSuggestions.length > 0 && (
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {msg.followUpSuggestions.map((sug, sugIdx) => (
+                      <button
+                        key={`${msg.id}-sug-${sugIdx}`}
+                        type="button"
+                        disabled={isTyping}
+                        onClick={() => onSendMessage(sug)}
+                        className="px-2 py-1 rounded-full bg-rose-500/10 hover:bg-rose-500/25 border border-rose-500/40 text-rose-200 text-[11px] font-medium transition-colors text-left"
+                      >
+                        {sug}
+                      </button>
+                    ))}
+                  </div>
+                )}
 
                 {/* Collapsible Context Card Content (Starts Collapsed!) */}
                 {hasCollapsibleCard && isCardExpanded && (
@@ -4915,7 +4946,7 @@ export default function ViewPanel2Workspace({
       {/* BOTTOM COMPOSER + COLLAPSIBLE QUICK-REPLIES (Starts Collapsed! Minimal Horizontal Padding) */}
       <div className="px-1.5 sm:px-2 py-2 bg-slate-950 border-t border-slate-800/90 shrink-0 space-y-1.5 w-full max-w-full">
         {/* Collapsible Context-Aware Quick-Reply Header & Scrollable Row */}
-        <div className="flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+        <div className="flex items-center justify-between gap-2 flex-wrap">
           <button
             type="button"
             onClick={() => setIsQuickRepliesCollapsed(!isQuickRepliesCollapsed)}
@@ -4932,7 +4963,7 @@ export default function ViewPanel2Workspace({
           </button>
 
           {!isQuickRepliesCollapsed && (
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <div className="flex items-center gap-1.5 flex-wrap pb-0.5">
               {contextAwareChips.map((chip) => (
                 <button
                   key={chip.id}
@@ -4993,7 +5024,7 @@ export default function ViewPanel2Workspace({
               />
             </div>
 
-            <div className="flex items-center justify-between gap-3 text-[10px] font-mono text-slate-300 overflow-x-auto no-scrollbar whitespace-nowrap">
+            <div className="flex items-center justify-between gap-3 text-[10px] font-mono text-slate-300 flex-wrap whitespace-nowrap">
               <span className="text-cyan-300">
                 {singularityPhases[
                   Math.min(
