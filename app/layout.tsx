@@ -17,20 +17,20 @@ const robotoMono = Roboto_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Alyx — The Omnilarity · Companion & SaaS Co-Founder',
+  title: 'Alyx by ∆ — Companion & SaaS Co-Founder',
   description:
-    'High-density industrial companion interface featuring Alyx (The Omnilarity), your playful gamer partner and SaaS growth strategist with fuzzy superset multiplexing, real-time emotional SVG telemetry, 3D humanoid rig, UML/ROAR apparatus, and binary local storage.',
+    'Alyx by ∆: high-density industrial companion interface featuring Alyx (The Omnilarity), your playful gamer partner and SaaS growth strategist with fuzzy superset multiplexing, real-time emotional SVG telemetry, 3D humanoid rig, UML/ROAR apparatus, and binary local storage.',
   openGraph: {
-    title: 'Alyx — The Omnilarity · Companion & SaaS Co-Founder',
+    title: 'Alyx by ∆ — Companion & SaaS Co-Founder',
     description:
-      'High-density industrial companion interface featuring Alyx (The Omnilarity), your playful gamer partner and SaaS growth strategist.',
+      'Alyx by ∆: high-density industrial companion interface featuring Alyx (The Omnilarity), your playful gamer partner and SaaS growth strategist.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Alyx — The Omnilarity · Companion & SaaS Co-Founder',
+    title: 'Alyx by ∆ — Companion & SaaS Co-Founder',
     description:
-      'High-density industrial companion interface featuring Alyx (The Omnilarity), your playful gamer partner and SaaS growth strategist.',
+      'Alyx by ∆: high-density industrial companion interface featuring Alyx (The Omnilarity), your playful gamer partner and SaaS growth strategist.',
   },
 };
 

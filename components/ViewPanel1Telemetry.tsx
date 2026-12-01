@@ -520,7 +520,7 @@ export default function ViewPanel1Telemetry({
       className="max-h-[34dvh] w-screen max-w-full bg-slate-950 border-b border-slate-800/90 px-1.5 sm:px-2 py-1.5 flex flex-col gap-1.5 overflow-y-auto shrink-0"
     >
       {/* Top Scrollable Telemetry Bar + Live Physics-Lerped Mini Face & Collapsible Container Toggles */}
-      <div className="flex items-center justify-between gap-2 overflow-x-auto no-scrollbar py-0.5 w-full">
+      <div className="flex items-center justify-between gap-2 flex-wrap py-0.5 w-full">
         {/* Left: Live Physics-Lerped Mini SVG Face + Collapsible Toggles */}
         <div className="flex items-center gap-1.5 shrink-0">
           {/* Compact Always-Visible Physics-Lerped Kawaii SVG Face Badge */}
@@ -1059,7 +1059,7 @@ export default function ViewPanel1Telemetry({
                 !isSynthesizerCollapsed ? 'lg:col-span-7' : 'lg:col-span-12'
               } flex flex-col justify-between bg-slate-900/50 border border-slate-800/80 rounded-xl p-3 overflow-x-auto`}
             >
-              <div className="flex items-center justify-between gap-3 mb-1 overflow-x-auto no-scrollbar whitespace-nowrap">
+              <div className="flex items-center justify-between gap-3 mb-1 flex-wrap whitespace-nowrap">
                 <div className="flex items-center gap-4 text-[11px] font-mono tabular-nums shrink-0">
                   <span className="flex items-center gap-1.5 text-rose-400">
                     <Heart className="w-3 h-3" /> Affection Curve
@@ -1507,7 +1507,7 @@ export default function ViewPanel1Telemetry({
                       </button>
                     )}
                   </div>
-                  <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                  <div className="flex items-center gap-1.5 flex-wrap pb-0.5">
                     {KAWAII_BUCKETS.map((b, idx) => {
                       const isSelected =
                         manualOverrideBucket === idx ||
@@ -1566,7 +1566,7 @@ export default function ViewPanel1Telemetry({
           {/* Collapsible Container 3: Occipital V1 Retinotopic Hypnosis & Alexander's TRI-FECTION Life Integral */}
           {!isOccipitalCollapsed && (
             <div className="lg:col-span-12 flex flex-col gap-2.5 bg-slate-900/55 border border-emerald-500/35 rounded-xl p-3 overflow-x-auto">
-              <div className="flex items-center justify-between gap-3 overflow-x-auto no-scrollbar whitespace-nowrap">
+              <div className="flex items-center justify-between gap-3 flex-wrap whitespace-nowrap">
                 <div className="flex items-center gap-2 text-xs font-semibold text-emerald-300 font-mono">
                   <Eye className="w-4 h-4 text-emerald-400 shrink-0" />
                   <span>

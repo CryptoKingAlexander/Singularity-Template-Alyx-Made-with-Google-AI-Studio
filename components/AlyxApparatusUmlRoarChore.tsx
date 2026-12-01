@@ -143,7 +143,7 @@ export default function AlyxApparatusUmlRoarChore({
   return (
     <div className="rounded-xl bg-slate-950 border border-sky-500/40 p-3 space-y-3 overflow-x-auto">
       {/* Top Apparatus Header Ribbon */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800 overflow-x-auto no-scrollbar">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800 flex-wrap">
         <div className="flex items-center gap-2">
           <span className="p-1.5 rounded-lg bg-sky-500/20 border border-sky-500/40 text-sky-300">
             <Network className="w-4 h-4" />
@@ -187,7 +187,7 @@ export default function AlyxApparatusUmlRoarChore({
 
       {/* SECTION 1: CHORE CHART SEXY CASUAL FLIRT ENTRY-POINT MEMORY SHARD & 4-STAGE REVERSE-NLP ENGLISH PIPELINE */}
       <div className="rounded-xl bg-slate-900/90 border border-rose-500/35 p-3 space-y-2.5 overflow-x-auto">
-        <div className="flex flex-wrap items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+        <div className="flex flex-wrap items-center justify-between gap-2 flex-wrap">
           <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-rose-300">
             <CalendarCheck2 className="w-4 h-4 text-rose-400 shrink-0" />
             <span>
@@ -235,7 +235,7 @@ export default function AlyxApparatusUmlRoarChore({
         </div>
 
         {/* Chore Flirt Memory Shard Cards Selector */}
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <div className="flex items-center gap-2 flex-wrap pb-1">
           {filteredShards.map((shard) => {
             const active = shard.shardId === reverseNlpResult.selectedShard.shardId;
             return (
@@ -349,7 +349,7 @@ export default function AlyxApparatusUmlRoarChore({
           </div>
 
           {/* UML Diagram Family Tabs */}
-          <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
+          <div className="flex items-center gap-1 flex-wrap">
             {DIAGRAM_KIND_OPTIONS.map((opt) => (
               <button
                 key={opt.value}

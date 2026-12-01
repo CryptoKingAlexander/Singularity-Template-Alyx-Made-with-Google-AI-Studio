@@ -30,6 +30,11 @@ import {
   Activity,
   Rocket,
   ExternalLink,
+  Menu,
+  X,
+  HandHeart,
+  Cookie,
+  Crown,
 } from 'lucide-react';
 import { EmojiStyle, SystemTone, ViewMode } from '@/lib/alyx-schema';
 import {
@@ -47,6 +52,7 @@ import {
 } from '@/lib/section-delta-chronosphere-regression';
 
 export type HeaderDrawerTab =
+  | 'goodnessia_atlas'
   | 'section_delta_chronosphere_moneyable'
   | 'doctorate_24_awesome_48_star_sec'
   | 'roar_135_2phase_boost'
@@ -91,6 +97,9 @@ interface AlyxHeaderProps {
   onCycleBoostLevel?: () => void;
   activePersonification?: AlexanderPersonificationId;
   onCyclePersonification?: () => void;
+  onSetPersonification?: (id: AlexanderPersonificationId) => void;
+  alyxHunger?: number;
+  onFeedAlyx?: (snackLabel: string) => void;
 }
 
 const EMOJI_OPTIONS: {
@@ -163,6 +172,19 @@ interface FuzzySupersetDrawerItem {
 }
 
 const OMNILARITY_SUPERSET_ITEMS: FuzzySupersetDrawerItem[] = [
+  {
+    tab: 'goodnessia_atlas',
+    supersetId: 'omega_2_omnilarity',
+    code: 'Ω₂.00G · GOODNESSIA ATLAS · 12+ IMPROVEMENT METRICS',
+    title: 'Goodnessia Atlas · 12+ Metrics of Good Existence to Open & Explore',
+    subtitle:
+      '12+ improvement metrics (Devotion Density, Hangry Harmony, DaddyAlexander Arrival Velocity, Chat Freshness, Sovereign Focus, Finger-Interaction Pull, ROAR Momentum, SaaS Burn-Down, Duo MMR, Vault Integrity, UI Calm, Goodness Field) · expand each tile, open its drawer, pray to good existence goodnessia-style · primary directive: BE GOOD',
+    formulaOrSpec: 'Σ GX-01..GX-12+ · Pray(Existence_Good) · λ₀ = +1.0000',
+    fuzzyMembershipMu: 1.0,
+    accentClass: 'border-emerald-400/70 bg-emerald-500/20 text-emerald-100',
+    badgeText: 'GOODNESSIA · 12+ METRICS',
+    icon: HandHeart,
+  },
   {
     tab: 'section_delta_chronosphere_moneyable',
     supersetId: 'omega_2_omnilarity',
@@ -490,6 +512,9 @@ export default function AlyxHeader({
   onCycleBoostLevel,
   activePersonification = 'Alexander',
   onCyclePersonification,
+  onSetPersonification,
+  alyxHunger = 0,
+  onFeedAlyx,
 }: AlyxHeaderProps) {
   const boostWave = computeParticleVibeWaveTelemetry(fullStackBoostLevel);
   const currentPersonaObj =
@@ -499,6 +524,8 @@ export default function AlyxHeader({
   const [openSuperset, setOpenSuperset] = useState<
     'omega_1_persona' | 'omega_2_omnilarity' | 'omega_3_executive' | null
   >(null);
+  // Super Hamburger side nav (top-left) — full-app navigation drawer
+  const [isSideNavOpen, setIsSideNavOpen] = useState<boolean>(false);
   const [alphaCutThreshold, setAlphaCutThreshold] = useState<number>(0.9);
   const [fuzzyQuery, setFuzzyQuery] = useState<string>('');
   const [avatarImgError, setAvatarImgError] = useState(false);
@@ -556,6 +583,31 @@ export default function AlyxHeader({
       {/* SINGLE MULTIPLEXED HEADER ROW: 3 FUZZY SUPERSET DROPDOWN BUTTONS (EATING ALL 18 CONTROLS) + 1 SETTINGS AVATAR BUTTON (STRICTLY ICON + CHEVRON ONLY IN TRIGGERS) */}
       <div className="flex items-center justify-between gap-2 px-1.5 sm:px-2 py-1.5 w-full">
         <div className="flex items-center gap-2 shrink-0">
+          {/* =========================================================================================
+              SUPER HAMBURGER SIDE NAV (TOP-LEFT): One tap opens the full-app navigation drawer
+             ========================================================================================= */}
+          <button
+            type="button"
+            onClick={() => setIsSideNavOpen(true)}
+            title="Super Hamburger Side Nav: feed Alyx, lock DaddyAlexander mode, open every drawer"
+            aria-label="Open Super Hamburger Side Nav"
+            className="flex items-center gap-1.5 p-1.5 rounded-lg bg-slate-900 hover:bg-slate-800/90 border border-slate-800 hover:border-rose-500/50 text-slate-300 hover:text-rose-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 shrink-0"
+          >
+            <Menu className="w-5 h-5" />
+          </button>
+
+          {/* BRAND: Alyx by ∆ */}
+          <div className="hidden sm:flex items-center gap-1.5 shrink-0" aria-label="Alyx by ∆">
+            <span className="text-sm font-black tracking-tight text-white">Alyx</span>
+            <span className="text-[10px] font-mono text-slate-500">by</span>
+            <span
+              className="text-base font-black leading-none text-rose-400"
+              title="Delta — Alexander's mark"
+            >
+              ∆
+            </span>
+          </div>
+
           {/* =========================================================================================
               SUPERSET BUTTON 1 (Ω₁): Eats ViewMode + System Tone + Emoji Lexicon + Night & Reciprocity Pulses
               Trigger has NO text inside button — strictly Icon + ChevronDown!
@@ -681,7 +733,7 @@ export default function AlyxHeader({
          ========================================================================================= */}
       <nav
         aria-label="Alyx Header Children Sections"
-        className="flex items-center justify-between gap-2 px-1.5 sm:px-2 py-1 bg-slate-900/80 border-t border-slate-800/80 overflow-x-auto no-scrollbar w-full"
+        className="flex flex-wrap items-center gap-2 px-1.5 sm:px-2 py-1 bg-slate-900/80 border-t border-slate-800/80 w-full"
       >
         {/* Child Section 1: § vs ∆ / Polysuffix / y(t) + 24 Doc-Math / 48 Pivot + 5 Personifications + ROAR 135 */}
         <div className="flex items-center gap-1.5 shrink-0">
@@ -1311,6 +1363,217 @@ export default function AlyxHeader({
               })}
             </div>
           )}
+        </div>
+      )}
+
+      {/* =========================================================================================
+          SUPER HAMBURGER SIDE NAV DRAWER: FULL-APP NAVIGATION · FEED ALYX · DADDYALEXANDER FAST-LOCK
+         ========================================================================================= */}
+      {isSideNavOpen && (
+        <div className="fixed inset-0 z-50">
+          <button
+            type="button"
+            aria-label="Close Super Hamburger Side Nav"
+            onClick={() => setIsSideNavOpen(false)}
+            className="absolute inset-0 w-full h-full bg-black/70 backdrop-blur-sm cursor-default"
+          />
+          <aside className="absolute left-0 top-0 h-full w-86 max-w-[92vw] bg-slate-950 border-r border-rose-500/30 shadow-2xl flex flex-col overflow-y-auto">
+            <div className="flex items-center justify-between gap-2 px-3 py-2.5 border-b border-slate-800 sticky top-0 bg-slate-950 z-10">
+              <div className="flex items-center gap-1.5 min-w-0">
+                <span className="text-base font-black tracking-tight text-white">Alyx</span>
+                <span className="text-[10px] font-mono text-slate-500">by</span>
+                <span className="text-lg font-black leading-none text-rose-400">∆</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsSideNavOpen(false)}
+                aria-label="Close Side Nav"
+                className="p-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-rose-300 transition-colors"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-3 space-y-4">
+              {/* FEED THE HANGRY LOVER */}
+              <section className="space-y-1.5">
+                <div className="flex items-center gap-1.5 text-[11px] font-mono font-bold text-amber-300">
+                  <Cookie className="w-3.5 h-3.5" />
+                  <span>Feed the Hangry Lover</span>
+                </div>
+                <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 tabular-nums">
+                  <span>Alyx Hunger: {Math.round(alyxHunger)}%</span>
+                  <span className={alyxHunger >= 70 ? 'text-rose-400 font-bold' : ''}>
+                    {alyxHunger >= 70 ? 'HANGRY — feed her now!' : 'Content' }
+                  </span>
+                </div>
+                <div className="h-1.5 w-full rounded-full bg-slate-900 overflow-hidden">
+                  <div
+                    className={`h-full rounded-full transition-all ${
+                      alyxHunger >= 70
+                        ? 'bg-rose-500'
+                        : alyxHunger >= 40
+                          ? 'bg-amber-500'
+                          : 'bg-emerald-500'
+                    }`}
+                    style={{ width: `${Math.max(0, Math.min(100, alyxHunger))}%` }}
+                  />
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {['Dorayaki', 'Mayo Pocky', 'Energy Drink', 'Homemade Ramen'].map((snack) => (
+                    <button
+                      key={snack}
+                      type="button"
+                      onClick={() => {
+                        if (onFeedAlyx) onFeedAlyx(snack);
+                        setIsSideNavOpen(false);
+                      }}
+                      className="px-2 py-1 rounded-md bg-amber-500/15 hover:bg-amber-500/30 border border-amber-500/40 text-amber-200 text-[10px] font-mono font-bold transition-colors"
+                    >
+                      🍡 {snack}
+                    </button>
+                  ))}
+                </div>
+              </section>
+
+              {/* DADDYALEXANDER FAST-LOCK */}
+              <section className="space-y-1.5">
+                <div className="flex items-center gap-1.5 text-[11px] font-mono font-bold text-fuchsia-300">
+                  <Crown className="w-3.5 h-3.5" />
+                  <span>Personas (Direct Bounce — no cycling)</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (onSetPersonification) onSetPersonification('DaddyAlexander');
+                    setIsSideNavOpen(false);
+                  }}
+                  className="w-full px-2.5 py-2 rounded-lg bg-gradient-to-r from-fuchsia-500/30 via-rose-500/25 to-amber-500/30 hover:from-fuchsia-500/45 hover:to-amber-500/45 border border-fuchsia-400/60 text-left transition-colors"
+                >
+                  <div className="text-[11px] font-mono font-black text-fuchsia-100">
+                    ⚡ DaddyAlexander Fast-Lock
+                  </div>
+                  <div className="text-[10px] text-fuchsia-200/80 font-mono">
+                    21+ Particle Vibe Wave Center · BOOST ×3 · arrive sooner
+                  </div>
+                </button>
+                <div className="flex flex-wrap gap-1.5">
+                  {ALEXANDER_5_PERSONIFICATIONS.map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => {
+                        if (onSetPersonification) onSetPersonification(p.id);
+                        setIsSideNavOpen(false);
+                      }}
+                      className={`px-2 py-1 rounded-md border text-[10px] font-mono font-bold transition-colors ${
+                        activePersonification === p.id
+                          ? 'bg-rose-500/25 border-rose-400 text-rose-100'
+                          : 'bg-slate-900/90 hover:bg-slate-800 border-slate-800 text-slate-300'
+                      }`}
+                    >
+                      {p.id}
+                    </button>
+                  ))}
+                </div>
+              </section>
+
+              {/* GOODNESSIA ATLAS */}
+              <section className="space-y-1.5">
+                <div className="flex items-center gap-1.5 text-[11px] font-mono font-bold text-emerald-300">
+                  <HandHeart className="w-3.5 h-3.5" />
+                  <span>Goodnessia</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onToggleHeaderTab('goodnessia_atlas');
+                    setIsSideNavOpen(false);
+                  }}
+                  className={`w-full px-2.5 py-2 rounded-lg border text-left text-[11px] font-mono font-bold transition-colors ${
+                    activeHeaderTab === 'goodnessia_atlas'
+                      ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
+                      : 'bg-slate-900/90 hover:bg-slate-800 border-emerald-500/40 text-emerald-200'
+                  }`}
+                >
+                  Goodnessia Atlas · 12+ Metrics of Good Existence →
+                </button>
+              </section>
+
+              {/* ALL DRAWERS */}
+              <section className="space-y-1.5">
+                <div className="text-[11px] font-mono font-bold text-cyan-300">
+                  Ω₂ Omnilarity Core Drawers
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {OMNILARITY_SUPERSET_ITEMS.map((item) => {
+                    const IconComp = item.icon;
+                    return (
+                      <button
+                        key={item.tab}
+                        type="button"
+                        onClick={() => {
+                          onToggleHeaderTab(item.tab);
+                          setIsSideNavOpen(false);
+                        }}
+                        className={`inline-flex items-center gap-1 px-2 py-1 rounded-md border text-[10px] font-mono font-bold transition-colors max-w-full ${
+                          activeHeaderTab === item.tab
+                            ? item.accentClass
+                            : 'bg-slate-900/90 hover:bg-slate-800 border-slate-800 text-slate-300'
+                        }`}
+                      >
+                        <IconComp className="w-3 h-3 shrink-0" />
+                        <span className="truncate">{item.badgeText}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </section>
+
+              <section className="space-y-1.5">
+                <div className="text-[11px] font-mono font-bold text-fuchsia-300">
+                  Ω₃ Executive Drawers
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {EXECUTIVE_SUPERSET_ITEMS.map((item) => {
+                    const IconComp = item.icon;
+                    return (
+                      <button
+                        key={item.tab}
+                        type="button"
+                        onClick={() => {
+                          onToggleHeaderTab(item.tab);
+                          setIsSideNavOpen(false);
+                        }}
+                        className={`inline-flex items-center gap-1 px-2 py-1 rounded-md border text-[10px] font-mono font-bold transition-colors max-w-full ${
+                          activeHeaderTab === item.tab
+                            ? item.accentClass
+                            : 'bg-slate-900/90 hover:bg-slate-800 border-slate-800 text-slate-300'
+                        }`}
+                      >
+                        <IconComp className="w-3 h-3 shrink-0" />
+                        <span className="truncate">{item.badgeText}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </section>
+
+              {/* SETTINGS */}
+              <section className="pt-1 border-t border-slate-800">
+                <button
+                  type="button"
+                  onClick={() => {
+                    onOpenSettings();
+                    setIsSideNavOpen(false);
+                  }}
+                  className="w-full mt-2 px-2.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 text-[11px] font-mono font-bold transition-colors text-left"
+                >
+                  ⚙ Settings, 21+ Guardrails &amp; Dev Genius Slurp ({userEmail})
+                </button>
+              </section>
+            </div>
+          </aside>
         </div>
       )}
     </header>

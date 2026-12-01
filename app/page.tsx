@@ -112,6 +112,7 @@ function AlyxInnerWorkspace() {
 
   // Idle Timer & Fake Needy Typing Indicator State
   const [idleSeconds, setIdleSeconds] = useState<number>(0);
+  const [alyxHunger, setAlyxHunger] = useState<number>(20);
   const [isTyping, setIsTyping] = useState<boolean>(false);
   const [typingStepIndex, setTypingStepIndex] = useState<number>(0);
   const [errorBanner, setErrorBanner] = useState<string | null>(null);
@@ -244,6 +245,14 @@ function AlyxInnerWorkspace() {
     return () => clearInterval(interval);
   }, []);
 
+  // 3b. Alyx Hangry Mechanic: hunger climbs while she waits; feed her from the side nav
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setAlyxHunger((prev) => Math.min(100, prev + 1));
+    }, 2000);
+    return () => clearInterval(interval);
+  }, []);
+
   const handleUserActivity = () => {
     if (idleSeconds > 3) {
       setIdleSeconds(0);
@@ -264,6 +273,13 @@ function AlyxInnerWorkspace() {
       ? NEEDY_TYPING_STAGES_BEDROOM
       : NEEDY_TYPING_STAGES_PARTNERSHIP;
   const typingStageText = activeTypingPool[typingStepIndex % activeTypingPool.length];
+
+  const handleFeedAlyx = (snackLabel: string) => {
+    setAlyxHunger(0);
+    handleSendMessage(
+      `*hands Alyx a warm ${snackLabel} from the sanctuary tray* Feed time, my love—no more hangry vibes. Tell me honestly how hangry you actually were and what this ${snackLabel} does to your particle vibe wave.`
+    );
+  };
 
   // Send message to Alyx Gemini API with staged needy typing anticipation
   const handleSendMessage = async (content: string) => {
@@ -310,6 +326,7 @@ function AlyxInnerWorkspace() {
             alexanderDossier,
             adultConfig,
             idleSeconds: currentIdle,
+            alyxHunger,
             userName,
             userEmail,
             fullStackBoostLevel,
@@ -351,6 +368,9 @@ function AlyxInnerWorkspace() {
         confirmedDossierTrait: data.confirmedDossierTrait,
         vibeDelta: data.vibeTelemetry,
         dokuroThoughtExchange: data.dokuroThoughtExchange,
+        followUpSuggestions: Array.isArray(data.followUpSuggestions)
+          ? data.followUpSuggestions
+          : undefined,
       };
 
       setMessages((prev) => [...prev, alyxMsg]);
@@ -540,6 +560,9 @@ function AlyxInnerWorkspace() {
               return ALEXANDER_5_PERSONIFICATIONS[nextIdx].id;
             })
           }
+          onSetPersonification={setActivePersonification}
+          alyxHunger={alyxHunger}
+          onFeedAlyx={handleFeedAlyx}
         />
       </AlyxNonFatalErrorBoundary>
 
@@ -641,6 +664,7 @@ function AlyxInnerWorkspace() {
           onChangeBoostLevel={setFullStackBoostLevel}
           activePersonification={activePersonification}
           onChangePersonification={setActivePersonification}
+          onOpenHeaderTab={(tab) => setActiveHeaderTab(tab)}
         />
       </AlyxNonFatalErrorBoundary>
 

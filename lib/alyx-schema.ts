@@ -141,6 +141,7 @@ export const ChatMessageSchema = z.object({
       reciprocityScore: z.number(),
     })
     .optional(),
+  followUpSuggestions: z.array(z.string().min(1).max(120)).max(4).optional(),
   dokuroThoughtExchange: z
     .object({
       dokuroSmallThoughtImpulse: z.string(),
@@ -165,6 +166,7 @@ export const ChatRequestSchema = z.object({
   alexanderDossier: z.array(AlexanderDossierItemSchema).optional(),
   adultConfig: UncensoredAdultChatSchema,
   idleSeconds: z.number().default(0),
+  alyxHunger: z.number().min(0).max(100).optional(),
   userName: z.string().default('Alexander'),
   userEmail: z.string().default('alexandercharlesjackson@gmail.com'),
 });
